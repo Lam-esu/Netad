@@ -1,0 +1,337 @@
+export default function SecureCCTVFrontend() {
+  const cameras = [
+    { id: 1, name: 'Entrance Camera', status: 'Online' },
+    { id: 2, name: 'Warehouse Camera', status: 'Online' },
+    { id: 3, name: 'Parking Camera', status: 'Offline' },
+    { id: 4, name: 'Office Camera', status: 'Online' },
+  ];
+
+  const logs = [
+    {
+      user: 'admin',
+      action: 'Logged In',
+      ip: '192.168.1.1',
+      time: '2026-05-14 10:30 AM',
+    },
+    {
+      user: 'security1',
+      action: 'Viewed Camera Feed',
+      ip: '192.168.1.15',
+      time: '2026-05-14 10:45 AM',
+    },
+    {
+      user: 'admin',
+      action: 'Updated Settings',
+      ip: '192.168.1.1',
+      time: '2026-05-14 11:00 AM',
+    },
+  ];
+
+  const users = [
+    {
+      name: 'Administrator',
+      role: 'Admin',
+      status: 'Active',
+    },
+    {
+      name: 'Security Guard',
+      role: 'User',
+      status: 'Active',
+    },
+    {
+      name: 'Operations',
+      role: 'User',
+      status: 'Locked',
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#0f172a] text-white flex">
+      {/* Sidebar */}
+      <aside className="w-72 bg-[#111827] border-r border-gray-800 p-6 flex flex-col justify-between">
+        <div>
+          <div className="mb-10">
+            <h1 className="text-2xl font-bold">Secure CCTV</h1>
+            <p className="text-sm text-gray-400 mt-2">
+              Cybersecurity Monitoring Dashboard
+            </p>
+          </div>
+
+          <nav className="space-y-3">
+            <button className="w-full text-left bg-blue-600 hover:bg-blue-700 transition p-4 rounded-2xl">
+              Dashboard
+            </button>
+
+            <button className="w-full text-left bg-[#1e293b] hover:bg-[#334155] transition p-4 rounded-2xl">
+              Live Cameras
+            </button>
+
+            <button className="w-full text-left bg-[#1e293b] hover:bg-[#334155] transition p-4 rounded-2xl">
+              Activity Logs
+            </button>
+
+            <button className="w-full text-left bg-[#1e293b] hover:bg-[#334155] transition p-4 rounded-2xl">
+              User Management
+            </button>
+
+            <button className="w-full text-left bg-[#1e293b] hover:bg-[#334155] transition p-4 rounded-2xl">
+              Security Alerts
+            </button>
+
+            <button className="w-full text-left bg-[#1e293b] hover:bg-[#334155] transition p-4 rounded-2xl">
+              Settings
+            </button>
+          </nav>
+        </div>
+
+        <button className="bg-red-600 hover:bg-red-700 transition p-4 rounded-2xl mt-10">
+          Logout
+        </button>
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 overflow-y-auto p-8 space-y-8">
+        {/* Header */}
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-4xl font-bold">Security Dashboard</h2>
+            <p className="text-gray-400 mt-2">
+              Real-time CCTV monitoring and cybersecurity protection.
+            </p>
+          </div>
+
+          <div className="flex gap-4">
+            <button className="bg-[#1e293b] px-5 py-3 rounded-2xl hover:bg-[#334155] transition">
+              Export Logs
+            </button>
+
+            <button className="bg-blue-600 px-5 py-3 rounded-2xl hover:bg-blue-700 transition">
+              Add Camera
+            </button>
+          </div>
+        </div>
+
+        {/* Stats */}
+        <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+          <div className="bg-[#111827] p-6 rounded-3xl shadow-lg border border-gray-800">
+            <p className="text-gray-400">Online Cameras</p>
+            <h3 className="text-4xl font-bold mt-3">12</h3>
+          </div>
+
+          <div className="bg-[#111827] p-6 rounded-3xl shadow-lg border border-gray-800">
+            <p className="text-gray-400">Offline Cameras</p>
+            <h3 className="text-4xl font-bold mt-3">2</h3>
+          </div>
+
+          <div className="bg-[#111827] p-6 rounded-3xl shadow-lg border border-gray-800">
+            <p className="text-gray-400">Active Users</p>
+            <h3 className="text-4xl font-bold mt-3">8</h3>
+          </div>
+
+          <div className="bg-[#111827] p-6 rounded-3xl shadow-lg border border-gray-800">
+            <p className="text-gray-400">Threat Alerts</p>
+            <h3 className="text-4xl font-bold mt-3 text-red-500">3</h3>
+          </div>
+        </section>
+
+        {/* Camera Section */}
+        <section>
+          <div className="flex items-center justify-between mb-5">
+            <h3 className="text-2xl font-semibold">Live Camera Monitoring</h3>
+
+            <input
+              type="text"
+              placeholder="Search cameras..."
+              className="bg-[#111827] border border-gray-700 rounded-2xl px-5 py-3 outline-none w-80"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-6">
+            {cameras.map((camera) => (
+              <div
+                key={camera.id}
+                className="bg-[#111827] rounded-3xl overflow-hidden border border-gray-800 shadow-lg"
+              >
+                <div className="relative">
+                  <img
+                    src={`https://placehold.co/900x500/0f172a/FFFFFF?text=${camera.name}`}
+                    alt={camera.name}
+                    className="w-full"
+                  />
+
+                  <div className="absolute top-4 right-4">
+                    <span
+                      className={`px-4 py-2 rounded-full text-sm font-semibold ${
+                        camera.status === 'Online'
+                          ? 'bg-green-500'
+                          : 'bg-red-500'
+                      }`}
+                    >
+                      {camera.status}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-6 flex items-center justify-between">
+                  <div>
+                    <h4 className="text-xl font-semibold">{camera.name}</h4>
+                    <p className="text-gray-400 mt-1">
+                      Encrypted RTSP Stream
+                    </p>
+                  </div>
+
+                  <button className="bg-blue-600 hover:bg-blue-700 transition px-5 py-3 rounded-2xl">
+                    Open Feed
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Logs Section */}
+        <section className="bg-[#111827] rounded-3xl p-6 border border-gray-800 shadow-lg">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h3 className="text-2xl font-semibold">Audit Logs</h3>
+              <p className="text-gray-400 mt-1">
+                User activity and security event tracking.
+              </p>
+            </div>
+
+            <div className="flex gap-3">
+              <input
+                type="date"
+                className="bg-[#0f172a] border border-gray-700 rounded-2xl px-4 py-3"
+              />
+
+              <input
+                type="text"
+                placeholder="Search logs"
+                className="bg-[#0f172a] border border-gray-700 rounded-2xl px-4 py-3"
+              />
+            </div>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-gray-800 text-left text-gray-400">
+                  <th className="pb-4">User</th>
+                  <th className="pb-4">Action</th>
+                  <th className="pb-4">IP Address</th>
+                  <th className="pb-4">Timestamp</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {logs.map((log, index) => (
+                  <tr
+                    key={index}
+                    className="border-b border-gray-900 hover:bg-[#1e293b] transition"
+                  >
+                    <td className="py-5">{log.user}</td>
+                    <td>{log.action}</td>
+                    <td>{log.ip}</td>
+                    <td>{log.time}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* User Management */}
+        <section className="bg-[#111827] rounded-3xl p-6 border border-gray-800 shadow-lg">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h3 className="text-2xl font-semibold">User Management</h3>
+              <p className="text-gray-400 mt-1">
+                Manage access control and permissions.
+              </p>
+            </div>
+
+            <button className="bg-blue-600 hover:bg-blue-700 transition px-5 py-3 rounded-2xl">
+              Add User
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            {users.map((user, index) => (
+              <div
+                key={index}
+                className="bg-[#0f172a] rounded-3xl p-6 border border-gray-800"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 className="text-xl font-semibold">{user.name}</h4>
+                    <p className="text-gray-400 mt-1">{user.role}</p>
+                  </div>
+
+                  <span
+                    className={`px-4 py-2 rounded-full text-sm font-semibold ${
+                      user.status === 'Active'
+                        ? 'bg-green-500'
+                        : 'bg-red-500'
+                    }`}
+                  >
+                    {user.status}
+                  </span>
+                </div>
+
+                <div className="flex gap-3 mt-6">
+                  <button className="flex-1 bg-blue-600 hover:bg-blue-700 transition py-3 rounded-2xl">
+                    Edit
+                  </button>
+
+                  <button className="flex-1 bg-red-600 hover:bg-red-700 transition py-3 rounded-2xl">
+                    Disable
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Security Alerts */}
+        <section className="bg-[#111827] rounded-3xl p-6 border border-red-900 shadow-lg">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h3 className="text-2xl font-semibold text-red-400">
+                Security Alerts
+              </h3>
+
+              <p className="text-gray-400 mt-1">
+                Suspicious activity detection and threat monitoring.
+              </p>
+            </div>
+
+            <button className="bg-red-600 hover:bg-red-700 transition px-5 py-3 rounded-2xl">
+              Investigate
+            </button>
+          </div>
+
+          <div className="space-y-4">
+            <div className="bg-[#0f172a] border border-red-900 rounded-2xl p-5">
+              <h4 className="font-semibold text-red-400">
+                Multiple Failed Login Attempts
+              </h4>
+              <p className="text-gray-400 mt-2">
+                IP 192.168.1.25 triggered brute-force protection.
+              </p>
+            </div>
+
+            <div className="bg-[#0f172a] border border-red-900 rounded-2xl p-5">
+              <h4 className="font-semibold text-red-400">
+                Camera Feed Interrupted
+              </h4>
+              <p className="text-gray-400 mt-2">
+                Parking Camera lost connection for 2 minutes.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
