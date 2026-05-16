@@ -1,15 +1,33 @@
-document
-    .getElementById("loginForm")
-    .addEventListener("submit", async (e) => {
+document.addEventListener("DOMContentLoaded", async function () {
+    try {
+        const response = await fetch("/api/auth/me", {
+            method: "GET",
+            credentials: "include"
+        });
 
-        e.preventDefault();
+        if (!response.ok) {
+            window.location.href = "/";
+            return;
+        }
 
-        const username = document.getElementById("username").value;
-        const password = document.getElementById("password").value;
+        const user = await response.json();
+        console.log("Logged in as:", user.username);
 
-        console.log("Login Attempt:", username);
+    } catch (error) {
+        console.error("Auth check failed:", error);
+        window.location.href = "/";
+    }
 
-        // Backend API will be connected later
+    const logoutBtn = document.getElementById("logoutBtn");
 
-        window.location.href = "dashboard.html";
+    if (logoutBtn) {
+        logoutBtn.addEventListener("click", async function () {
+            await fetch("/api/auth/logout", {
+                method: "POST",
+                credentials: "include"
+            });
+
+            window.location.href = "/dashboard.html";
+        });
+    }
 });
